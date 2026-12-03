@@ -15,7 +15,8 @@ def is_free(model):
     return inp == 0 and out == 0
 
 
-with urllib.request.urlopen(URL) as response:
+req = urllib.request.Request(URL, headers={"User-Agent": "opencode-go-watch/1.0"})
+with urllib.request.urlopen(req) as response:
     data = json.load(response)["data"]
 
 current_ids = {m["id"] for m in data}
