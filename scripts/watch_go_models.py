@@ -35,19 +35,26 @@ removed = old_ids - current_ids
 became_free = free_ids - old_free
 stopped_free = old_free - free_ids
 
-msgs = []
-if added:
-    msgs.append("новые: " + ", ".join(sorted(added)))
-if removed:
-    msgs.append("убрали: " + ", ".join(sorted(removed)))
-if became_free:
-    msgs.append("стали бесплатными: " + ", ".join(sorted(became_free)))
-if stopped_free:
-    msgs.append("перестали быть бесплатными: " + ", ".join(sorted(stopped_free)))
+rows = []
+for mid in sorted(added):
+    rows.append(("новая", mid))
+for mid in sorted(removed):
+    rows.append(("убрана", mid))
+for mid in sorted(became_free):
+    rows.append(("стала бесплатной", mid))
+for mid in sorted(stopped_free):
+    rows.append(("перестала быть бесплатной", mid))
 
-if msgs:
-    text = "OpenCode Go: " + "; ".join(msgs)
-    payload = json.dumps({"chat_id": CHAT_ID, "text": text}).encode("utf-8")
+if rows:
+    def esc(value):
+        return value.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+    width = max(len(status) for status, _ in rows)
+    table_lines = [f"{esc(status):<{width}}  {esc(mid)}" for status, mid in rows]
+    text = "OpenCode Go — изменения\n\n<pre>" + "\n".join(table_lines) + "</pre>"
+    payload = json.dumps(
+        {"chat_id": CHAT_ID, "text": text, "parse_mode": "HTML"}
+    ).encode("utf-8")
     req = urllib.request.Request(
         f"https://api.telegram.org/bot{TOKEN}/sendMessage",
         data=payload,
