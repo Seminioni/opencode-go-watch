@@ -1,0 +1,34 @@
+name: opencode-go-models-watch
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: check models
+        run: python scripts/watch_go_models.py
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+
+      - name: save snapshot
+        run: |
+          git config user.name "opencode-go-watch-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add state/go-models.json
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "update go models snapshot"
+            git push
+          fi
