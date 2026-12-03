@@ -84,7 +84,7 @@ for mid in price_changed:
         )
     )
 
-rows.sort(key=lambda r: (r[3][0], r[3][1], r[1]))
+rows.sort(key=lambda r: (r[3][0] + r[3][1], r[3][0], r[1]))
 
 if rows:
     def esc(value):
