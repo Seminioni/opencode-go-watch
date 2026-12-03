@@ -60,15 +60,19 @@ for mid in current_ids & old_ids:
         price_changed.append(mid)
 
 rows = []
-for mid in sorted(added):
-    rows.append(("новая", mid, price_text(current[mid])))
-for mid in sorted(removed):
-    rows.append(("убрана", mid, price_text(tuple(old_prices[mid])) if mid in old_prices else "-"))
-for mid in sorted(became_free):
-    rows.append(("стала бесплатной", mid, price_text(current[mid])))
-for mid in sorted(stopped_free):
-    rows.append(("перестала быть бесплатной", mid, price_text(current[mid])))
-for mid in sorted(price_changed):
+for mid in added:
+    p = current[mid]
+    rows.append(("новая", mid, price_text(p), p if p is not None else (float("inf"), float("inf"))))
+for mid in removed:
+    p = tuple(old_prices[mid]) if mid in old_prices else None
+    rows.append(("убрана", mid, price_text(p) if p is not None else "-", p if p is not None else (float("inf"), float("inf"))))
+for mid in became_free:
+    p = current[mid]
+    rows.append(("стала бесплатной", mid, price_text(p), p if p is not None else (float("inf"), float("inf"))))
+for mid in stopped_free:
+    p = current[mid]
+    rows.append(("перестала быть бесплатной", mid, price_text(p), p if p is not None else (float("inf"), float("inf"))))
+for mid in price_changed:
     old_p = tuple(old_prices[mid])
     new_p = current[mid]
     rows.append(
@@ -76,8 +80,11 @@ for mid in sorted(price_changed):
             "цена изменилась",
             mid,
             f"{price_text(old_p)} -> {price_text(new_p)}",
+            new_p if new_p is not None else (float("inf"), float("inf")),
         )
     )
+
+rows.sort(key=lambda r: (r[3][0], r[3][1], r[1]))
 
 if rows:
     def esc(value):
@@ -90,7 +97,7 @@ if rows:
     header = f"{'Изменение':<{w_status}}  {'Модель':<{w_model}}  {'Цена вх/вых':<{w_price}}"
     sep = f"{'-' * w_status}  {'-' * w_model}  {'-' * w_price}"
     lines = [header, sep]
-    for status, mid, price in rows:
+    for status, mid, price, _ in rows:
         lines.append(f"{esc(status):<{w_status}}  {esc(mid):<{w_model}}  {esc(price):<{w_price}}")
 
     text = "OpenCode Go — изменения\n\n<pre>" + "\n".join(lines) + "</pre>"
