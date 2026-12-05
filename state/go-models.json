@@ -27,6 +27,7 @@
     "mimo-v2.6-pro",
     "minimax-m3",
     "minimax-m3.1-flash",
+    "minimax-m4",
     "muse-spark-1.2-contributor",
     "muse-spark-1.3-contributor",
     "qwen3-embedding-8b",
@@ -185,6 +186,10 @@
     "glm-5.4": [
       1.4,
       4.4
+    ],
+    "minimax-m4": [
+      0.8,
+      3.1
     ]
   }
 }
