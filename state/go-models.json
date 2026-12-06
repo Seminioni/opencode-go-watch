@@ -36,11 +36,13 @@
     "qwen3.8-max",
     "qwen4-max",
     "step-5",
+    "subq-savant-1.4-free",
     "text-embedding-3-small"
   ],
   "free": [
     "beam-contributor",
-    "iceman-contributor-free"
+    "iceman-contributor-free",
+    "subq-savant-1.4-free"
   ],
   "prices": {
     "deepseek-v4.1-flash": [
@@ -190,6 +192,10 @@
     "minimax-m4": [
       0.8,
       3.1
+    ],
+    "subq-savant-1.4-free": [
+      0,
+      0
     ]
   }
 }
