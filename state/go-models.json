@@ -14,10 +14,8 @@
     "gpt-6-luna",
     "gpt-6-luna-decision",
     "grok-4.7",
-    "hy3",
     "hy4",
     "hy4-flash",
-    "hy4-preview",
     "iceman-contributor-free",
     "jev-1.14",
     "kimi-k3",
@@ -84,14 +82,6 @@
     "claude-haiku-5-5": [
       0.1,
       0.5
-    ],
-    "hy3": [
-      0.14,
-      0.58
-    ],
-    "hy4-preview": [
-      0.834,
-      2.501
     ],
     "kimi-k3": [
       3,
