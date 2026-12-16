@@ -4,6 +4,7 @@
     "claude-haiku-5-5",
     "deepseek-v4-pro",
     "deepseek-v4.1-flash",
+    "deepseek-v4.1-flash-fast",
     "gemini-4-argon",
     "gemini-decision-1",
     "gemini-embedding-2",
@@ -192,6 +193,10 @@
     "muse-ember-1.1-free": [
       0,
       0
+    ],
+    "deepseek-v4.1-flash-fast": [
+      0.3,
+      1.2
     ]
   }
 }
