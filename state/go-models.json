@@ -10,6 +10,7 @@
     "gemini-decision-2",
     "gemini-embedding-2",
     "glm-5.3",
+    "glm-5.3-fast",
     "glm-5.3-flash",
     "glm-5.4",
     "gpt-5.6-luna",
@@ -23,6 +24,7 @@
     "jev-1.16",
     "kimi-k3",
     "kimi-k3.1-pro",
+    "kimi-k3.1-pro-fast",
     "longcat-2.5",
     "mimo-v2.6-flash",
     "mimo-v2.6-pro",
@@ -85,6 +87,10 @@
       1.4,
       4.4
     ],
+    "glm-5.3-fast": [
+      2.8,
+      8.8
+    ],
     "glm-5.3-flash": [
       0.15,
       0.5
@@ -136,6 +142,10 @@
     "kimi-k3.1-pro": [
       2,
       10
+    ],
+    "kimi-k3.1-pro-fast": [
+      4,
+      20
     ],
     "longcat-2.5": [
       0.3,
@@ -209,6 +219,7 @@
     "gemini-decision-2": "Gemini Decision 2",
     "gemini-embedding-2": "Gemini Embedding 2",
     "glm-5.3": "GLM-5.3",
+    "glm-5.3-fast": "GLM-5.3 Fast",
     "glm-5.3-flash": "GLM-5.3-Flash",
     "glm-5.4": "GLM-5.4",
     "gpt-5.6-luna": "GPT-5.6 Luna",
@@ -222,6 +233,7 @@
     "jev-1.16": "Jev 1.16",
     "kimi-k3": "Kimi K3",
     "kimi-k3.1-pro": "Kimi K3.1 Pro",
+    "kimi-k3.1-pro-fast": "Kimi K3.1 Pro Fast",
     "longcat-2.5": "LongCat-2.5",
     "mimo-v2.6-flash": "MiMo-V2.6-Flash",
     "mimo-v2.6-pro": "MiMo-V2.6-Pro",
@@ -249,6 +261,7 @@
     "gemini-decision-2": "2026-12-15",
     "gemini-embedding-2": "2026-04-22",
     "glm-5.3": "2026-08-14",
+    "glm-5.3-fast": "2026-12-20",
     "glm-5.3-flash": "2026-08-26",
     "glm-5.4": "2026-12-03",
     "gpt-5.6-luna": "2026-07-09",
@@ -262,6 +275,7 @@
     "jev-1.16": "2026-12-16",
     "kimi-k3": "2026-07-16",
     "kimi-k3.1-pro": "2026-10-23",
+    "kimi-k3.1-pro-fast": "2026-12-20",
     "longcat-2.5": "2026-11-02",
     "mimo-v2.6-flash": "2026-09-22",
     "mimo-v2.6-pro": "2026-09-22",
