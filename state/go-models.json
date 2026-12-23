@@ -2,6 +2,7 @@
   "ids": [
     "beam-contributor",
     "claude-haiku-5-5",
+    "deepseek-v4-pro",
     "deepseek-v4.1-flash",
     "deepseek-v4.1-flash-fast",
     "gemini-4-argon",
@@ -54,6 +55,10 @@
     "claude-haiku-5-5": [
       0.1,
       0.5
+    ],
+    "deepseek-v4-pro": [
+      0.66,
+      1.98
     ],
     "deepseek-v4.1-flash": [
       0.15,
@@ -211,6 +216,7 @@
   "names": {
     "beam-contributor": "Beam Contributor",
     "claude-haiku-5-5": "Claude Haiku 5.5",
+    "deepseek-v4-pro": "DeepSeek V4 Pro",
     "deepseek-v4.1-flash": "DeepSeek V4.1 Flash 1214",
     "deepseek-v4.1-flash-fast": "DeepSeek V4.1 Flash 1214 Fast",
     "gemini-4-argon": "Gemini 4 Argon",
@@ -253,6 +259,7 @@
   "releases": {
     "beam-contributor": "2026-12-01",
     "claude-haiku-5-5": "2026-10-07",
+    "deepseek-v4-pro": "2026-04-24",
     "deepseek-v4.1-flash": "2026-12-14",
     "deepseek-v4.1-flash-fast": "2026-12-15",
     "gemini-4-argon": "2026-10-13",
