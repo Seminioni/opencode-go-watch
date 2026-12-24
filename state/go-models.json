@@ -39,13 +39,13 @@
     "qwen3.8-max",
     "qwen4-max",
     "step-5",
-    "subq-savant-1.4-free",
+    "subq-savant-1.4",
+    "subq-savant-1.5",
     "text-embedding-3-small"
   ],
   "free": [
     "beam-contributor",
-    "iceman-contributor-free",
-    "subq-savant-1.4-free"
+    "iceman-contributor-free"
   ],
   "prices": {
     "beam-contributor": [
@@ -204,9 +204,13 @@
       1,
       2.7
     ],
-    "subq-savant-1.4-free": [
-      0,
-      0
+    "subq-savant-1.4": [
+      0.1,
+      0.5
+    ],
+    "subq-savant-1.5": [
+      0.1,
+      0.5
     ],
     "text-embedding-3-small": [
       0.02,
@@ -253,7 +257,8 @@
     "qwen3.8-max": "Qwen3.8 Max",
     "qwen4-max": "Qwen4 Max",
     "step-5": "Step 5",
-    "subq-savant-1.4-free": "SubQ Savant 1.4 Free",
+    "subq-savant-1.4": "SubQ Savant 1.4",
+    "subq-savant-1.5": "SubQ Savant 1.5",
     "text-embedding-3-small": "text-embedding-3-small"
   },
   "releases": {
@@ -296,7 +301,8 @@
     "qwen3.8-max": "2026-08-03",
     "qwen4-max": "2026-11-16",
     "step-5": "2026-12-01",
-    "subq-savant-1.4-free": "2026-12-06",
+    "subq-savant-1.4": "2026-12-22",
+    "subq-savant-1.5": "2026-12-22",
     "text-embedding-3-small": "2024-01-25"
   }
 }
