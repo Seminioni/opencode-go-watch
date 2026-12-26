@@ -1,0 +1,10 @@
+name = "opencode-go-watch"
+main = "worker/src/index.js"
+compatibility_date = "2026-12-26"
+
+[triggers]
+crons = ["0 * * * *"]
+
+[[kv_namespaces]]
+binding = "STATE"
+id = "2596e6e02d024fe6bbd6c5417da94462"

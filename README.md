@@ -1,8 +1,8 @@
 # OpenCode Go models watch bot
 
-Telegram-бот на базе GitHub Actions, который следит за каталогом моделей
-OpenCode Go (`https://opencode.ai/inference/go/v1/models`) и присылает
-уведомление, если:
+Telegram-бот на Cloudflare Workers, который раз в час проверяет каталог
+моделей OpenCode Go (`https://opencode.ai/inference/go/v1/models`) и
+присылает уведомление, если:
 
 - появились новые модели;
 - модели убрали из каталога;
@@ -15,20 +15,41 @@ OpenCode Go (`https://opencode.ai/inference/go/v1/models`) и присылает
 `cost.text.output.price == 0`. Переход `X-free` → `X` с другой ценой
 считается событием «перестала быть бесплатной».
 
+Снимок каталога хранится в Workers KV, секреты — в секретах Worker.
+Расписание — `0 * * * *` (раз в час, UTC).
+
 ## Настройка
 
-1. Создайте бота через [@BotFather](https://t.me/BotFather), получите токен.
-2. Напишите боту `/start`, затем узнайте `chat_id`:
-   `https://api.telegram.org/bot<TOKEN>/getUpdates`
-3. В репозитории GitHub добавьте секреты:
-   - `TELEGRAM_BOT_TOKEN`
-   - `TELEGRAM_CHAT_ID`
-4. Включите GitHub Actions для репозитория.
+1. Авторизуйтесь в Cloudflare:
+   ```bash
+   npx wrangler login
+   ```
+2. Создайте KV-пространство и впишите его `id` в `wrangler.toml`:
+   ```bash
+   npx wrangler kv namespace create STATE
+   ```
+3. Задайте секреты (значения вводятся интерактивно):
+   ```bash
+   npx wrangler secret put TELEGRAM_BOT_TOKEN
+   npx wrangler secret put TELEGRAM_CHAT_ID
+   ```
+4. Загрузите начальный снимок в KV, чтобы первый запуск не прислал все
+   модели как новые:
+   ```bash
+   npx wrangler kv key put state --binding=STATE --path=state/go-models.json --remote
+   ```
+5. Задеплойте Worker:
+   ```bash
+   npx wrangler deploy
+   ```
 
-Проверка вручную: Actions → `opencode-go-models-watch` → Run workflow.
+Проверка вручную: `npx wrangler dev --test-scheduled` и запрос к
+`http://localhost:8787/__scheduled?cron=0+*+*+*+*`. Для проверки на боевом
+Worker с боевыми KV и секретами: `npx wrangler dev --remote --test-scheduled`.
 
 ## Файлы
 
-- `scripts/watch_go_models.py` — проверка каталога и отправка уведомления.
-- `state/go-models.json` — сохранённый снимок каталога.
-- `.github/workflows/watch.yml` — расписание (каждые 30 минут).
+- `worker/src/index.js` — проверка каталога и отправка уведомления.
+- `wrangler.toml` — конфигурация Worker, cron и KV.
+- `state/go-models.json` — начальный снимок каталога для KV.
+- `scripts/watch_go_models.py` — старый вариант на Python (не используется).

@@ -1,0 +1,10 @@
+{
+  "name": "opencode-go-watch",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy": "npx wrangler deploy",
+    "dev": "npx wrangler dev --test-scheduled",
+    "tail": "npx wrangler tail"
+  }
+}
